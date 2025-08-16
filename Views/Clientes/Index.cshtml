@@ -1,0 +1,44 @@
+﻿@model IEnumerable<Tipo_Datos.Models.Entidades.ClientesModel>
+@{
+    ViewData["Title"] = "Ventas - Lista de Clientes";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var index = 1; // Contador para la numeración
+}
+
+<h1>Lista de Clientes</h1>
+<p>
+    <a asp-action="Nuevo" class="btn btn-primary">Crear Cliente</a>
+</p>
+
+<table class="table table-responsive table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>#</th>
+            <th>ID</th>
+            <th>Nombre Cliente</th>
+            <th>RUC</th>
+            <th>Telefono</th>
+            <th>Email</th>
+            <th>Opciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@index</td> <!-- Número secuencial -->
+                <td>@item.Id</td> <!-- ID real del cliente -->
+                <td>@Html.DisplayFor(modelItem => item.Nombres)</td>
+                <td>@Html.DisplayFor(modelItem => item.Cedula_RUC)</td>
+                <td>@Html.DisplayFor(modelItem => item.Telefono)</td>
+                <td>@Html.DisplayFor(modelItem => item.Email)</td>
+                <td>
+                    <a asp-action="Detalle" class="btn btn-info" asp-route-id="@item.Id">Detalle</a>
+                    <a asp-action="Editar" class="btn btn-outline-success" asp-route-id="@item.Id">Editar</a>
+                    <a asp-action="Eliminar" class="btn btn-outline-danger" asp-route-id="@item.Id">Eliminar</a>
+                </td>
+            </tr>
+            index++;
+        }
+    </tbody>
+</table>
